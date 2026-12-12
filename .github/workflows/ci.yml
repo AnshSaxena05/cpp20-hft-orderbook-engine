@@ -1,0 +1,17 @@
+name: C++20 HFT Engine CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-test-bench:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run unit tests
+        run: make test
+      - name: Run 1M-order latency benchmark
+        run: make bench
